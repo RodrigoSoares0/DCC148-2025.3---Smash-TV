@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://c6ic6o8bobuoe"]
+
+[ext_resource type="Script" uid="uid://dalqamedtcsad" path="res://wave_manager.gd" id="1_h83ob"]
+[ext_resource type="PackedScene" uid="uid://c55uxvvapqsb" path="res://enemy.tscn" id="2_ttdm0"]
+[ext_resource type="PackedScene" uid="uid://c02wi841io7lq" path="res://player.tscn" id="3_qfw8o"]
+[ext_resource type="PackedScene" uid="uid://b5x7tkflycj72" path="res://door.tscn" id="4_qfw8o"]
+[ext_resource type="PackedScene" uid="uid://c14irdwb3shqb" path="res://boss_room.tscn" id="5_w3sgd"]
+
+[node name="World" type="Node2D"]
+
+[node name="WaveManager" type="Node2D" parent="."]
+script = ExtResource("1_h83ob")
+enemy_scene = ExtResource("2_ttdm0")
+
+[node name="Marker2D2" type="Marker2D" parent="WaveManager"]
+position = Vector2(640, 720)
+
+[node name="Marker2D3" type="Marker2D" parent="WaveManager"]
+position = Vector2(0, 360)
+
+[node name="Marker2D4" type="Marker2D" parent="WaveManager"]
+position = Vector2(1280, 360)
+
+[node name="Timer" type="Timer" parent="WaveManager"]
+autostart = true
+
+[node name="ColorRect" type="ColorRect" parent="WaveManager"]
+modulate = Color(0.07450981, 0.7647059, 0.78039217, 1)
+offset_right = 1281.0
+offset_bottom = 718.0
+
+[node name="Marker2D" type="Marker2D" parent="WaveManager"]
+position = Vector2(640, 0)
+
+[node name="Player" parent="." instance=ExtResource("3_qfw8o")]
+position = Vector2(641, 600)
+
+[node name="Door" parent="." instance=ExtResource("4_qfw8o")]
+position = Vector2(639, 2)
+next_room = ExtResource("5_w3sgd")

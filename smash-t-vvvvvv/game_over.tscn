@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://usb5u83v6cs1"]
+
+[ext_resource type="Script" uid="uid://ebocpdyauwam" path="res://game_over.gd" id="1_y26ei"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yxx3c"]
+font_size = 120
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y26ei")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.5176471, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 277.0
+offset_top = 247.0
+offset_right = 998.0
+offset_bottom = 412.0
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_yxx3c")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 541.0
+offset_top = 408.0
+offset_right = 739.0
+offset_bottom = 468.0
+text = "Tentar Novamente"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

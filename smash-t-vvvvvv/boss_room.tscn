@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://c14irdwb3shqb"]
+
+[ext_resource type="Script" uid="uid://dhqyjsvj6bk3x" path="res://boss_room.gd" id="1_n8ie0"]
+[ext_resource type="PackedScene" uid="uid://c02wi841io7lq" path="res://player.tscn" id="2_chy0o"]
+[ext_resource type="Texture2D" uid="uid://ba6qrvfgcqaxs" path="res://httpsstockcake.comipixelated-cloud-heaven_2109989_1370874.webp" id="2_m2ex5"]
+[ext_resource type="PackedScene" uid="uid://dvwiw7y65jkk2" path="res://boss.tscn" id="3_m2ex5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n8ie0"]
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_n8ie0")
+
+[node name="Httpsstockcake_comipixelatedCloudHeaven21099891370874" type="Sprite2D" parent="."]
+position = Vector2(639.5, 360.5)
+scale = Vector2(1.9032738, 1.8776041)
+texture = ExtResource("2_m2ex5")
+
+[node name="Player" parent="." instance=ExtResource("2_chy0o")]
+position = Vector2(633, 670)
+
+[node name="Boss" parent="." instance=ExtResource("3_m2ex5")]
+position = Vector2(637, 24)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VictoryScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VictoryScreen"]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 301.0
+offset_right = 857.0
+offset_bottom = 389.0
+text = "VOCÊ VENCEU!"
+label_settings = SubResource("LabelSettings_n8ie0")
+
+[node name="Button" type="Button" parent="CanvasLayer/VictoryScreen"]
+process_mode = 3
+layout_mode = 0
+offset_left = 520.0
+offset_top = 396.0
+offset_right = 762.0
+offset_bottom = 443.0
+theme_override_font_sizes/font_size = 28
+text = "Jogar Novamente"
+
+[connection signal="pressed" from="CanvasLayer/VictoryScreen/Button" to="." method="_on_button_pressed"]

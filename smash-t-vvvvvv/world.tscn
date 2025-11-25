@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://bdtt82n8m4akr"]
+
+[ext_resource type="Script" uid="uid://dalqamedtcsad" path="res://wave_manager.gd" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://c55uxvvapqsb" path="res://enemy.tscn" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://c02wi841io7lq" path="res://player.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://b5x7tkflycj72" path="res://door.tscn" id="4_036b0"]
+[ext_resource type="PackedScene" uid="uid://c6ic6o8bobuoe" path="res://room_2.tscn" id="5_dwbse"]
+
+[node name="World" type="Node2D"]
+
+[node name="WaveManager" type="Node2D" parent="."]
+script = ExtResource("1_fj7yv")
+enemy_scene = ExtResource("2_tlwt5")
+
+[node name="Marker2D" type="Marker2D" parent="WaveManager"]
+position = Vector2(640, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="WaveManager"]
+position = Vector2(640, 720)
+
+[node name="Marker2D3" type="Marker2D" parent="WaveManager"]
+position = Vector2(0, 360)
+
+[node name="Marker2D4" type="Marker2D" parent="WaveManager"]
+position = Vector2(1280, 360)
+
+[node name="Timer" type="Timer" parent="WaveManager"]
+autostart = true
+
+[node name="Player" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(620, 360)
+
+[node name="Door" parent="." instance=ExtResource("4_036b0")]
+position = Vector2(640, -15)
+rotation = 3.1415927
+next_room = ExtResource("5_dwbse")
+
+[node name="Door2" parent="." instance=ExtResource("4_036b0")]
+position = Vector2(640, 732)
+next_room = ExtResource("5_dwbse")
+
+[node name="Door3" parent="." instance=ExtResource("4_036b0")]
+position = Vector2(-16, 367)
+rotation = 1.5707964
+next_room = ExtResource("5_dwbse")
+
+[node name="Door4" parent="." instance=ExtResource("4_036b0")]
+position = Vector2(1295, 367)
+rotation = -1.5865043
+next_room = ExtResource("5_dwbse")

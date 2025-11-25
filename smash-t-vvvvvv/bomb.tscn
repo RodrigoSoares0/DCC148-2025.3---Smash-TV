@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhwaaqjodti36"]
+
+[ext_resource type="Script" uid="uid://cx7rkh4u2mcq7" path="res://bomb.gd" id="1_4fn8o"]
+[ext_resource type="Texture2D" uid="uid://tltvmncjrsje" path="res://bomb.png" id="2_4fn8o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fn8o"]
+size = Vector2(63, 62)
+
+[node name="Bomb" type="Area2D"]
+script = ExtResource("1_4fn8o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_4fn8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, 12)
+shape = SubResource("RectangleShape2D_4fn8o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
